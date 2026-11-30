@@ -1458,47 +1458,54 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            required: string[];
-                            properties: {
-                                tag: {
-                                    $ref: string;
-                                };
-                                filter: {
-                                    type: string;
-                                    propertyNames: {
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                required: string[];
+                                properties: {
+                                    tag: {
                                         $ref: string;
                                     };
-                                };
-                                page: {
-                                    type: string;
-                                    propertyNames: {
-                                        $ref: string;
-                                    };
-                                };
-                                sort: {
-                                    type: string;
-                                    propertyNames: {
-                                        $ref: string;
-                                    };
-                                };
-                                blocking: {
-                                    type: string;
-                                    description: string;
-                                    default: boolean;
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    type: string;
-                                    required: string[];
-                                    properties: {
-                                        do: {
+                                    filter: {
+                                        type: string;
+                                        propertyNames: {
                                             $ref: string;
                                         };
                                     };
-                                    markdownDescription: string;
+                                    page: {
+                                        type: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                    };
+                                    sort: {
+                                        type: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                    };
+                                    blocking: {
+                                        type: string;
+                                        description: string;
+                                        default: boolean;
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
+                                        type: string;
+                                        required: string[];
+                                        properties: {
+                                            do: {
+                                                $ref: string;
+                                            };
+                                        };
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };
@@ -1661,30 +1668,37 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            additionalProperties: boolean;
-                            required: string[];
-                            properties: {
-                                device: {
-                                    $ref: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                command: {
-                                    type: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onError: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                additionalProperties: boolean;
+                                required: string[];
+                                properties: {
+                                    device: {
+                                        $ref: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    command: {
+                                        type: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
+                                        $ref: string;
+                                        markdownDescription: string;
+                                    };
+                                    onError: {
+                                        description: string;
+                                        $ref: string;
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };
@@ -2129,97 +2143,104 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            required: string[];
-                            properties: {
-                                url: {
-                                    type: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                interceptors: {
-                                    type: string;
-                                    description: string;
-                                    items: {
-                                        oneOf: ({
-                                            type: string;
-                                            additionalProperties: boolean;
-                                            description: string;
-                                            properties: {
-                                                s3: {
-                                                    type: string;
-                                                    additionalProperties: boolean;
-                                                    properties: {
-                                                        secret_key: {
-                                                            type: string;
-                                                        };
-                                                        access_key: {
-                                                            type: string;
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                required: string[];
+                                properties: {
+                                    url: {
+                                        type: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    interceptors: {
+                                        type: string;
+                                        description: string;
+                                        items: {
+                                            oneOf: ({
+                                                type: string;
+                                                additionalProperties: boolean;
+                                                description: string;
+                                                properties: {
+                                                    s3: {
+                                                        type: string;
+                                                        additionalProperties: boolean;
+                                                        properties: {
+                                                            secret_key: {
+                                                                type: string;
+                                                            };
+                                                            access_key: {
+                                                                type: string;
+                                                            };
                                                         };
                                                     };
                                                 };
-                                            };
-                                            markdownDescription: string;
-                                            const?: undefined;
-                                        } | {
-                                            type: string;
-                                            const: string;
-                                            description: string;
-                                            markdownDescription: string;
-                                            additionalProperties?: undefined;
-                                            properties?: undefined;
-                                        })[];
+                                                markdownDescription: string;
+                                                const?: undefined;
+                                            } | {
+                                                type: string;
+                                                const: string;
+                                                description: string;
+                                                markdownDescription: string;
+                                                additionalProperties?: undefined;
+                                                properties?: undefined;
+                                            })[];
+                                        };
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
-                                };
-                                headers: {
-                                    type: string;
-                                    description: string;
-                                    additionalProperties: {
+                                    headers: {
                                         type: string;
+                                        description: string;
+                                        additionalProperties: {
+                                            type: string;
+                                        };
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
-                                };
-                                method: {
-                                    type: string;
-                                    enum: string[];
-                                    description: string;
-                                    default: string;
-                                    markdownDescription: string;
-                                };
-                                blocking: {
-                                    type: string;
-                                    description: string;
-                                    default: boolean;
-                                    markdownDescription: string;
-                                };
-                                body: {
-                                    type: string;
-                                    description: string;
-                                    examples: string[];
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onError: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onCode: {
-                                    type: string;
-                                    description: string;
-                                    propertyNames: {
+                                    method: {
+                                        type: string;
+                                        enum: string[];
+                                        description: string;
+                                        default: string;
+                                        markdownDescription: string;
+                                    };
+                                    blocking: {
+                                        type: string;
+                                        description: string;
+                                        default: boolean;
+                                        markdownDescription: string;
+                                    };
+                                    body: {
+                                        type: string;
+                                        description: string;
+                                        examples: string[];
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
                                         $ref: string;
+                                        markdownDescription: string;
                                     };
-                                    additionalProperties: {
+                                    onError: {
+                                        description: string;
                                         $ref: string;
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
+                                    onCode: {
+                                        type: string;
+                                        description: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                        additionalProperties: {
+                                            $ref: string;
+                                        };
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };
@@ -5842,47 +5863,54 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            required: string[];
-                            properties: {
-                                tag: {
-                                    $ref: string;
-                                };
-                                filter: {
-                                    type: string;
-                                    propertyNames: {
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                required: string[];
+                                properties: {
+                                    tag: {
                                         $ref: string;
                                     };
-                                };
-                                page: {
-                                    type: string;
-                                    propertyNames: {
-                                        $ref: string;
-                                    };
-                                };
-                                sort: {
-                                    type: string;
-                                    propertyNames: {
-                                        $ref: string;
-                                    };
-                                };
-                                blocking: {
-                                    type: string;
-                                    description: string;
-                                    default: boolean;
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    type: string;
-                                    required: string[];
-                                    properties: {
-                                        do: {
+                                    filter: {
+                                        type: string;
+                                        propertyNames: {
                                             $ref: string;
                                         };
                                     };
-                                    markdownDescription: string;
+                                    page: {
+                                        type: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                    };
+                                    sort: {
+                                        type: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                    };
+                                    blocking: {
+                                        type: string;
+                                        description: string;
+                                        default: boolean;
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
+                                        type: string;
+                                        required: string[];
+                                        properties: {
+                                            do: {
+                                                $ref: string;
+                                            };
+                                        };
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };
@@ -6045,30 +6073,37 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            additionalProperties: boolean;
-                            required: string[];
-                            properties: {
-                                device: {
-                                    $ref: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                command: {
-                                    type: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onError: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                additionalProperties: boolean;
+                                required: string[];
+                                properties: {
+                                    device: {
+                                        $ref: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    command: {
+                                        type: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
+                                        $ref: string;
+                                        markdownDescription: string;
+                                    };
+                                    onError: {
+                                        description: string;
+                                        $ref: string;
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };
@@ -6513,97 +6548,104 @@ export declare const schemas: {
                         propertyNames: {
                             enum: string[];
                         };
-                        additionalProperties: {
-                            type: string;
-                            required: string[];
-                            properties: {
-                                url: {
-                                    type: string;
-                                    description: string;
-                                    markdownDescription: string;
-                                };
-                                interceptors: {
-                                    type: string;
-                                    description: string;
-                                    items: {
-                                        oneOf: ({
-                                            type: string;
-                                            additionalProperties: boolean;
-                                            description: string;
-                                            properties: {
-                                                s3: {
-                                                    type: string;
-                                                    additionalProperties: boolean;
-                                                    properties: {
-                                                        secret_key: {
-                                                            type: string;
-                                                        };
-                                                        access_key: {
-                                                            type: string;
+                        if: {
+                            propertyNames: {
+                                enum: string[];
+                            };
+                        };
+                        then: {
+                            additionalProperties: {
+                                type: string;
+                                required: string[];
+                                properties: {
+                                    url: {
+                                        type: string;
+                                        description: string;
+                                        markdownDescription: string;
+                                    };
+                                    interceptors: {
+                                        type: string;
+                                        description: string;
+                                        items: {
+                                            oneOf: ({
+                                                type: string;
+                                                additionalProperties: boolean;
+                                                description: string;
+                                                properties: {
+                                                    s3: {
+                                                        type: string;
+                                                        additionalProperties: boolean;
+                                                        properties: {
+                                                            secret_key: {
+                                                                type: string;
+                                                            };
+                                                            access_key: {
+                                                                type: string;
+                                                            };
                                                         };
                                                     };
                                                 };
-                                            };
-                                            markdownDescription: string;
-                                            const?: undefined;
-                                        } | {
-                                            type: string;
-                                            const: string;
-                                            description: string;
-                                            markdownDescription: string;
-                                            additionalProperties?: undefined;
-                                            properties?: undefined;
-                                        })[];
+                                                markdownDescription: string;
+                                                const?: undefined;
+                                            } | {
+                                                type: string;
+                                                const: string;
+                                                description: string;
+                                                markdownDescription: string;
+                                                additionalProperties?: undefined;
+                                                properties?: undefined;
+                                            })[];
+                                        };
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
-                                };
-                                headers: {
-                                    type: string;
-                                    description: string;
-                                    additionalProperties: {
+                                    headers: {
                                         type: string;
+                                        description: string;
+                                        additionalProperties: {
+                                            type: string;
+                                        };
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
-                                };
-                                method: {
-                                    type: string;
-                                    enum: string[];
-                                    description: string;
-                                    default: string;
-                                    markdownDescription: string;
-                                };
-                                blocking: {
-                                    type: string;
-                                    description: string;
-                                    default: boolean;
-                                    markdownDescription: string;
-                                };
-                                body: {
-                                    type: string;
-                                    description: string;
-                                    examples: string[];
-                                    markdownDescription: string;
-                                };
-                                onSuccess: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onError: {
-                                    description: string;
-                                    $ref: string;
-                                    markdownDescription: string;
-                                };
-                                onCode: {
-                                    type: string;
-                                    description: string;
-                                    propertyNames: {
+                                    method: {
+                                        type: string;
+                                        enum: string[];
+                                        description: string;
+                                        default: string;
+                                        markdownDescription: string;
+                                    };
+                                    blocking: {
+                                        type: string;
+                                        description: string;
+                                        default: boolean;
+                                        markdownDescription: string;
+                                    };
+                                    body: {
+                                        type: string;
+                                        description: string;
+                                        examples: string[];
+                                        markdownDescription: string;
+                                    };
+                                    onSuccess: {
+                                        description: string;
                                         $ref: string;
+                                        markdownDescription: string;
                                     };
-                                    additionalProperties: {
+                                    onError: {
+                                        description: string;
                                         $ref: string;
+                                        markdownDescription: string;
                                     };
-                                    markdownDescription: string;
+                                    onCode: {
+                                        type: string;
+                                        description: string;
+                                        propertyNames: {
+                                            $ref: string;
+                                        };
+                                        additionalProperties: {
+                                            $ref: string;
+                                        };
+                                        markdownDescription: string;
+                                    };
                                 };
                             };
                         };

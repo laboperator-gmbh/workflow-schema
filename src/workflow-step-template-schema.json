@@ -1392,51 +1392,62 @@
               "GET_RESOURCES"
             ]
           },
-          "additionalProperties": {
-            "type": "object",
-            "required": [
-              "tag"
-            ],
-            "properties": {
-              "tag": {
-                "$ref": "#/definitions/resource-tag"
-              },
-              "filter": {
-                "type": "object",
-                "propertyNames": {
+          "if": {
+            "propertyNames": {
+              "enum": [
+                "get_resources",
+                "GetResources",
+                "GET_RESOURCES"
+              ]
+            }
+          },
+          "then": {
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "tag"
+              ],
+              "properties": {
+                "tag": {
                   "$ref": "#/definitions/resource-tag"
-                }
-              },
-              "page": {
-                "type": "object",
-                "propertyNames": {
-                  "$ref": "#/definitions/resource-tag"
-                }
-              },
-              "sort": {
-                "type": "object",
-                "propertyNames": {
-                  "$ref": "#/definitions/resource-tag"
-                }
-              },
-              "blocking": {
-                "type": "boolean",
-                "description": "Determines if the query action will block subsequent steps.\n",
-                "default": false,
-                "markdownDescription": "Determines if the query action will block subsequent steps.\n\n\nSee more: [Get Resources Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/get-resources) "
-              },
-              "onSuccess": {
-                "description": "The handler for filtered querying response",
-                "type": "object",
-                "required": [
-                  "do"
-                ],
-                "properties": {
-                  "do": {
-                    "$ref": "#/definitions/workflow-template/actions"
+                },
+                "filter": {
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "#/definitions/resource-tag"
                   }
                 },
-                "markdownDescription": "The handler for filtered querying response\n\nSee more: [Get Resources Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/get-resources) "
+                "page": {
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "#/definitions/resource-tag"
+                  }
+                },
+                "sort": {
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "#/definitions/resource-tag"
+                  }
+                },
+                "blocking": {
+                  "type": "boolean",
+                  "description": "Determines if the query action will block subsequent steps.\n",
+                  "default": false,
+                  "markdownDescription": "Determines if the query action will block subsequent steps.\n\n\nSee more: [Get Resources Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/get-resources) "
+                },
+                "onSuccess": {
+                  "description": "The handler for filtered querying response",
+                  "type": "object",
+                  "required": [
+                    "do"
+                  ],
+                  "properties": {
+                    "do": {
+                      "$ref": "#/definitions/workflow-template/actions"
+                    }
+                  },
+                  "markdownDescription": "The handler for filtered querying response\n\nSee more: [Get Resources Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/get-resources) "
+                }
               }
             }
           },
@@ -1637,33 +1648,44 @@
               "SEND_COMMAND"
             ]
           },
-          "additionalProperties": {
-            "type": "object",
-            "additionalProperties": true,
-            "required": [
-              "device",
-              "command"
-            ],
-            "properties": {
-              "device": {
-                "$ref": "#/definitions/member-name",
-                "description": "A reference to a field that is a relationship to a device.\n",
-                "markdownDescription": "A reference to a field that is a relationship to a device.\n\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
-              },
-              "command": {
-                "type": "string",
-                "description": "The command to execute. Available commands are device\nspecific.\n",
-                "markdownDescription": "The command to execute. Available commands are device\nspecific.\n\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
-              },
-              "onSuccess": {
-                "description": "The handler for success response",
-                "$ref": "#/definitions/step/command-handler",
-                "markdownDescription": "The handler for success response\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
-              },
-              "onError": {
-                "description": "The handler for error response",
-                "$ref": "#/definitions/step/command-handler",
-                "markdownDescription": "The handler for error response\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
+          "if": {
+            "propertyNames": {
+              "enum": [
+                "SendCommand",
+                "send_command",
+                "SEND_COMMAND"
+              ]
+            }
+          },
+          "then": {
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "device",
+                "command"
+              ],
+              "properties": {
+                "device": {
+                  "$ref": "#/definitions/member-name",
+                  "description": "A reference to a field that is a relationship to a device.\n",
+                  "markdownDescription": "A reference to a field that is a relationship to a device.\n\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
+                },
+                "command": {
+                  "type": "string",
+                  "description": "The command to execute. Available commands are device\nspecific.\n",
+                  "markdownDescription": "The command to execute. Available commands are device\nspecific.\n\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
+                },
+                "onSuccess": {
+                  "description": "The handler for success response",
+                  "$ref": "#/definitions/step/command-handler",
+                  "markdownDescription": "The handler for success response\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
+                },
+                "onError": {
+                  "description": "The handler for error response",
+                  "$ref": "#/definitions/step/command-handler",
+                  "markdownDescription": "The handler for error response\n\nSee more: [Send Command Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/send-command) "
+                }
               }
             }
           },
@@ -2197,109 +2219,120 @@
               "WEBHOOK"
             ]
           },
-          "additionalProperties": {
-            "type": "object",
-            "required": [
-              "url"
-            ],
-            "properties": {
-              "url": {
-                "type": "string",
-                "description": "The URL that should be used in the webhook.\n",
-                "markdownDescription": "The URL that should be used in the webhook.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "interceptors": {
-                "type": "array",
-                "description": "Interceptors to be applied to the request.\n",
-                "items": {
-                  "oneOf": [
-                    {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "description": "The secret and access keys will be used to authenticate the upload of a file to AWS S3.\n",
-                      "properties": {
-                        "s3": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "properties": {
-                            "secret_key": {
-                              "type": "string"
-                            },
-                            "access_key": {
-                              "type": "string"
+          "if": {
+            "propertyNames": {
+              "enum": [
+                "webhook",
+                "Webhook",
+                "WEBHOOK"
+              ]
+            }
+          },
+          "then": {
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "url"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "The URL that should be used in the webhook.\n",
+                  "markdownDescription": "The URL that should be used in the webhook.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                },
+                "interceptors": {
+                  "type": "array",
+                  "description": "Interceptors to be applied to the request.\n",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "description": "The secret and access keys will be used to authenticate the upload of a file to AWS S3.\n",
+                        "properties": {
+                          "s3": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "secret_key": {
+                                "type": "string"
+                              },
+                              "access_key": {
+                                "type": "string"
+                              }
                             }
                           }
-                        }
+                        },
+                        "markdownDescription": "The secret and access keys will be used to authenticate the upload of a file to AWS S3.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
                       },
-                      "markdownDescription": "The secret and access keys will be used to authenticate the upload of a file to AWS S3.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-                    },
-                    {
-                      "type": "string",
-                      "const": "oidc",
-                      "description": "The current user session token will be injected in the request header between Laboperator and the webhook URL.\n",
-                      "markdownDescription": "The current user session token will be injected in the request header between Laboperator and the webhook URL.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-                    }
-                  ]
+                      {
+                        "type": "string",
+                        "const": "oidc",
+                        "description": "The current user session token will be injected in the request header between Laboperator and the webhook URL.\n",
+                        "markdownDescription": "The current user session token will be injected in the request header between Laboperator and the webhook URL.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                      }
+                    ]
+                  },
+                  "markdownDescription": "Interceptors to be applied to the request.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
                 },
-                "markdownDescription": "Interceptors to be applied to the request.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "headers": {
-                "type": "object",
-                "description": "The HTTP request headers\n",
-                "additionalProperties": {
-                  "type": "string"
+                "headers": {
+                  "type": "object",
+                  "description": "The HTTP request headers\n",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "markdownDescription": "The HTTP request headers\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
                 },
-                "markdownDescription": "The HTTP request headers\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "method": {
-                "type": "string",
-                "enum": [
-                  "get",
-                  "put",
-                  "patch",
-                  "delete",
-                  "post",
-                  "head"
-                ],
-                "description": "The HTTP verb that will be used in the request\n",
-                "default": "post",
-                "markdownDescription": "The HTTP verb that will be used in the request\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "blocking": {
-                "type": "boolean",
-                "description": "Defines if the webhook action will block the subsequent steps\n",
-                "default": false,
-                "markdownDescription": "Defines if the webhook action will block the subsequent steps\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "body": {
-                "type": "string",
-                "description": "The HTTP request body. You can add information about fields present in the workflow,\nand non-field information as well, using {{myInformation}}.\nBesides field identifiers, the following references are supported:\n  - workflow_step: The current step of the workflow.\n    Please refer to the API documentation for the keys available to use.\n  - workflow_run: The current workflow run.\n    Please refer to the API documentation for the keys available to use.\n  - signal: details of what triggered the action.\n    includes but not limited to:\n\n      - type: What triggered the action, e.g. StepStart, Manual, etc\n      - auth_token: Encoded reference to the active user access_tokens (applicable only in a SSO environment),\n        may be blank if the active user can not be determined\n      - pointer: Returns the pointer to the behavior that called the webhook\n        (reference to the path inside the workflow template being used).\n\n  - options: The options being used for the webhook action, i.e. URL, headers, handlers.\n",
-                "examples": [
-                  "reference to a workflow field named 'volumeField' with a value of '10ml':\n{\n  \"registered_value\": {{volumeField}}\n}\nThe example above will generate a request with the following body:\n{\n  \"registered_value\": \"10ml\"\n}\n",
-                  "reference to non-field information:\n{\n  \"stepPointer\": {{workflow_step.pointer}}\n}\nThe example above will generate a request with the following body:\n{\n  \"stepPointer\": \"/steps/externalStep\"\n}\n"
-                ],
-                "markdownDescription": "The HTTP request body. You can add information about fields present in the workflow,\nand non-field information as well, using {{myInformation}}.\nBesides field identifiers, the following references are supported:\n  - workflow_step: The current step of the workflow.\n    Please refer to the API documentation for the keys available to use.\n  - workflow_run: The current workflow run.\n    Please refer to the API documentation for the keys available to use.\n  - signal: details of what triggered the action.\n    includes but not limited to:\n\n      - type: What triggered the action, e.g. StepStart, Manual, etc\n      - auth_token: Encoded reference to the active user access_tokens (applicable only in a SSO environment),\n        may be blank if the active user can not be determined\n      - pointer: Returns the pointer to the behavior that called the webhook\n        (reference to the path inside the workflow template being used).\n\n  - options: The options being used for the webhook action, i.e. URL, headers, handlers.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "onSuccess": {
-                "description": "The handler for response status codes 2xx",
-                "$ref": "#/definitions/step/webhook-handler",
-                "markdownDescription": "The handler for response status codes 2xx\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "onError": {
-                "description": "The handler for response status codes 5xx",
-                "$ref": "#/definitions/step/webhook-handler",
-                "markdownDescription": "The handler for response status codes 5xx\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
-              },
-              "onCode": {
-                "type": "object",
-                "description": "Define a different handler for specific codes.\n",
-                "propertyNames": {
-                  "$ref": "#/definitions/status-code"
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "get",
+                    "put",
+                    "patch",
+                    "delete",
+                    "post",
+                    "head"
+                  ],
+                  "description": "The HTTP verb that will be used in the request\n",
+                  "default": "post",
+                  "markdownDescription": "The HTTP verb that will be used in the request\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
                 },
-                "additionalProperties": {
-                  "$ref": "#/definitions/step/webhook-handler"
+                "blocking": {
+                  "type": "boolean",
+                  "description": "Defines if the webhook action will block the subsequent steps\n",
+                  "default": false,
+                  "markdownDescription": "Defines if the webhook action will block the subsequent steps\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
                 },
-                "markdownDescription": "Define a different handler for specific codes.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                "body": {
+                  "type": "string",
+                  "description": "The HTTP request body. You can add information about fields present in the workflow,\nand non-field information as well, using {{myInformation}}.\nBesides field identifiers, the following references are supported:\n  - workflow_step: The current step of the workflow.\n    Please refer to the API documentation for the keys available to use.\n  - workflow_run: The current workflow run.\n    Please refer to the API documentation for the keys available to use.\n  - signal: details of what triggered the action.\n    includes but not limited to:\n\n      - type: What triggered the action, e.g. StepStart, Manual, etc\n      - auth_token: Encoded reference to the active user access_tokens (applicable only in a SSO environment),\n        may be blank if the active user can not be determined\n      - pointer: Returns the pointer to the behavior that called the webhook\n        (reference to the path inside the workflow template being used).\n\n  - options: The options being used for the webhook action, i.e. URL, headers, handlers.\n",
+                  "examples": [
+                    "reference to a workflow field named 'volumeField' with a value of '10ml':\n{\n  \"registered_value\": {{volumeField}}\n}\nThe example above will generate a request with the following body:\n{\n  \"registered_value\": \"10ml\"\n}\n",
+                    "reference to non-field information:\n{\n  \"stepPointer\": {{workflow_step.pointer}}\n}\nThe example above will generate a request with the following body:\n{\n  \"stepPointer\": \"/steps/externalStep\"\n}\n"
+                  ],
+                  "markdownDescription": "The HTTP request body. You can add information about fields present in the workflow,\nand non-field information as well, using {{myInformation}}.\nBesides field identifiers, the following references are supported:\n  - workflow_step: The current step of the workflow.\n    Please refer to the API documentation for the keys available to use.\n  - workflow_run: The current workflow run.\n    Please refer to the API documentation for the keys available to use.\n  - signal: details of what triggered the action.\n    includes but not limited to:\n\n      - type: What triggered the action, e.g. StepStart, Manual, etc\n      - auth_token: Encoded reference to the active user access_tokens (applicable only in a SSO environment),\n        may be blank if the active user can not be determined\n      - pointer: Returns the pointer to the behavior that called the webhook\n        (reference to the path inside the workflow template being used).\n\n  - options: The options being used for the webhook action, i.e. URL, headers, handlers.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                },
+                "onSuccess": {
+                  "description": "The handler for response status codes 2xx",
+                  "$ref": "#/definitions/step/webhook-handler",
+                  "markdownDescription": "The handler for response status codes 2xx\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                },
+                "onError": {
+                  "description": "The handler for response status codes 5xx",
+                  "$ref": "#/definitions/step/webhook-handler",
+                  "markdownDescription": "The handler for response status codes 5xx\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                },
+                "onCode": {
+                  "type": "object",
+                  "description": "Define a different handler for specific codes.\n",
+                  "propertyNames": {
+                    "$ref": "#/definitions/status-code"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/definitions/step/webhook-handler"
+                  },
+                  "markdownDescription": "Define a different handler for specific codes.\n\n\nSee more: [Webhook Schema](https://schema.laboperator.com/schemas/definitions/workflow-template/action-objects/webhook) "
+                }
               }
             }
           },

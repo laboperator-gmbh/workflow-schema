@@ -51,6 +51,57 @@ describe('Schema validation', () => {
         });
       });
     });
+
+    describe('deeply nested onSuccess handlers', () => {
+      // Validation time used to triple per level: depth 12 took several seconds.
+      const depth = 12;
+      const minimal = yaml.parse(
+        fs.readFileSync(path.resolve(fixturePath, 'minimal.yml'), {
+          encoding: 'utf8',
+        }),
+      ) as Record<string, unknown>;
+      const nest = (leaf: Record<string, unknown>) => {
+        let action = leaf;
+
+        for (let level = 1; level < depth; level += 1) {
+          action = {
+            SendCommand: {
+              command: `command${level}`,
+              device: 'balance',
+              onSuccess: { do: action },
+            },
+          };
+        }
+
+        return action;
+      };
+      const template = (leaf: Record<string, unknown>) => ({
+        ...minimal,
+        behaviors: [{ do: nest(leaf), when: 'run_start' }],
+      });
+
+      it('should validate a valid chain quickly', () => {
+        const start = performance.now();
+        const { errors } = validate(
+          template({ webhook: { url: 'https://example.com' } }),
+        );
+
+        expect(errors).toBeNull();
+        expect(performance.now() - start).toBeLessThan(1000);
+      });
+
+      it('should reject an invalid innermost action', () => {
+        const { errors } = validate(
+          template({ GetResources: { blocking: true } }),
+        );
+
+        expect(errors).toContainEqual(
+          expect.objectContaining({
+            message: "must have required property 'tag'",
+          }),
+        );
+      });
+    });
   });
 
   describe('Workflow Step Template', () => {
