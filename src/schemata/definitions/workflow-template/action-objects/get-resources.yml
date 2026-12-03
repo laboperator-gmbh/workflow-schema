@@ -3,18 +3,14 @@ type: object
 title: Get Resources
 description: |
   An action to filter related API resources.
-propertyNames:
+propertyNames: &names
   enum:
     - get_resources
     - GetResources
     - GET_RESOURCES
 # Without this guard every oneOf branch validates nested handlers: exponential (CUB-5615).
 if:
-  propertyNames:
-    enum:
-      - get_resources
-      - GetResources
-      - GET_RESOURCES
+  propertyNames: *names
 then:
   additionalProperties:
     type: object

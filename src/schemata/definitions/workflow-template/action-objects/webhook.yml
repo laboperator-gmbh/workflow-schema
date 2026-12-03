@@ -3,18 +3,14 @@ type: object
 title: Webhook Actions
 description: |
   Options to set a webhook action
-propertyNames:
+propertyNames: &names
   enum:
     - webhook
     - Webhook
     - WEBHOOK
 # Without this guard every oneOf branch validates nested handlers: exponential (CUB-5615).
 if:
-  propertyNames:
-    enum:
-      - webhook
-      - Webhook
-      - WEBHOOK
+  propertyNames: *names
 then:
   additionalProperties:
     type: object
