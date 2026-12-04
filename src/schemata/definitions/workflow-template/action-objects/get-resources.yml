@@ -3,42 +3,46 @@ type: object
 title: Get Resources
 description: |
   An action to filter related API resources.
-propertyNames:
+propertyNames: &names
   enum:
     - get_resources
     - GetResources
     - GET_RESOURCES
-additionalProperties:
-  type: object
-  required:
-    - tag
-  properties:
-    tag:
-      $ref: '#/definitions/resource-tag'
-    filter:
-      type: object
-      propertyNames:
+# Without this guard every oneOf branch validates nested handlers: exponential (CUB-5615).
+if:
+  propertyNames: *names
+then:
+  additionalProperties:
+    type: object
+    required:
+      - tag
+    properties:
+      tag:
         $ref: '#/definitions/resource-tag'
-    page:
-      type: object
-      propertyNames:
-        $ref: '#/definitions/resource-tag'
-    sort:
-      type: object
-      propertyNames:
-        $ref: '#/definitions/resource-tag'
-    blocking:
-      type: boolean
-      description: |
-        Determines if the query action will block subsequent steps.
-      default: false
-    onSuccess:
-      description: The handler for filtered querying response
-      type: object
-      required: [do]
-      properties:
-        do:
-          $ref: '#/definitions/workflow-template/actions'
+      filter:
+        type: object
+        propertyNames:
+          $ref: '#/definitions/resource-tag'
+      page:
+        type: object
+        propertyNames:
+          $ref: '#/definitions/resource-tag'
+      sort:
+        type: object
+        propertyNames:
+          $ref: '#/definitions/resource-tag'
+      blocking:
+        type: boolean
+        description: |
+          Determines if the query action will block subsequent steps.
+        default: false
+      onSuccess:
+        description: The handler for filtered querying response
+        type: object
+        required: [do]
+        properties:
+          do:
+            $ref: '#/definitions/workflow-template/actions'
 
 examples:
   - getResources:
