@@ -3305,13 +3305,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"git-hooks-list@npm:^4.1.1":
-  version: 4.1.1
-  resolution: "git-hooks-list@npm:4.1.1"
-  checksum: 10c0/74d87b1ed457214599566032e3bb79d75ec1605729e83fa6182b889900dd94fc14aafe7b8c66b40562ab9fdeea0e0d8035c23a64d8eb9d3917d1f1d6c06c8e4d
-  languageName: node
-  linkType: hard
-
 "git-hooks-list@npm:^4.2.1":
   version: 4.3.1
   resolution: "git-hooks-list@npm:4.3.1"
@@ -5542,13 +5535,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sort-object-keys@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "sort-object-keys@npm:2.0.1"
-  checksum: 10c0/3bbe9d210a24ace65ede8abc4c57ea3280082f7c16fa88c9428eb3a39c85c2ab8a56767e61798bb9c74c272d50a3dbedc20df7065fdf0526c8746fa6b084c6c0
-  languageName: node
-  linkType: hard
-
 "sort-object-keys@npm:^2.1.0":
   version: 2.1.0
   resolution: "sort-object-keys@npm:2.1.0"
@@ -5556,24 +5542,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sort-package-json@npm:^4.0.0":
-  version: 4.1.0
-  resolution: "sort-package-json@npm:4.1.0"
-  dependencies:
-    detect-indent: "npm:^7.0.2"
-    detect-newline: "npm:^4.0.1"
-    git-hooks-list: "npm:^4.1.1"
-    is-plain-obj: "npm:^4.1.0"
-    semver: "npm:^7.7.3"
-    sort-object-keys: "npm:^2.0.1"
-    tinyglobby: "npm:^0.2.15"
-  bin:
-    sort-package-json: cli.js
-  checksum: 10c0/3a34591f4671fde938078c1fe2d8874a1c4e74638c49269c2c0dfa02f2e9b2511cc705475d64db5dbba08c6aa109c56ad2440745f5646e30d4f599346e463e46
-  languageName: node
-  linkType: hard
-
-"sort-package-json@npm:^4.2.1":
+"sort-package-json@npm:^4.0.0, sort-package-json@npm:^4.2.1":
   version: 4.2.1
   resolution: "sort-package-json@npm:4.2.1"
   dependencies:
